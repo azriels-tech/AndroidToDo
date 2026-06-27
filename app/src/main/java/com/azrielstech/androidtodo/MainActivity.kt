@@ -1,5 +1,6 @@
 package com.azrielstech.androidtodo
 
+import android.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -28,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
@@ -54,10 +56,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun Greeting( modifier: Modifier = Modifier) {
     var userInput by remember { mutableStateOf("")}
-    val tasklist = remember { mutableStateListOf("testing", "s")}
+    val tasklist = remember { mutableStateListOf<String>()}
 
-    Column(
-        modifier = Modifier.fillMaxSize(),
+    Column( modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -90,7 +91,7 @@ fun Greeting( modifier: Modifier = Modifier) {
                 },
                 modifier = Modifier.width(80.dp)
             ) {
-                Text("")
+                Text("+")
             }
         }
 
@@ -98,28 +99,28 @@ fun Greeting( modifier: Modifier = Modifier) {
             modifier = Modifier.height(16.dp)
         )
 
-        Button(
-            onClick = {
-            },
-            modifier = Modifier.width(180.dp)
-        ) {
-            Text("Submit!")
-        }
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(tasklist) { task ->
-                Text(
-                    text = "- $task",
-                    fontSize = 16.sp,
-                    modifier = Modifier.padding(horizontal = 8.dp)
-                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = "$task",
+                        fontSize = 32.sp,
+                        modifier = Modifier.padding(horizontal = 8.dp)
+                    )
+                    Button(
+                        onClick = {
+                            tasklist.remove(task)
+                        },
+                        modifier = Modifier.width(80.dp)
+                    ) {
+                        Text("Delete")
+                    }
+                }
             }
         }
-        //if (task_list == ""){
-        //    Text(
-        //        text = "Hasilnya $task_list"
-        //    )
-        //}
     }
 }
