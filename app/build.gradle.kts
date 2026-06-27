@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.azrielstech.androidcalc"
+    namespace = "com.azrielstech.androidtodo"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.azrielstech.androidcalc"
+        applicationId = "com.azrielstech.androidtodo"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

@@ -1,4 +1,4 @@
-package com.azrielstech.androidcalc
+package com.azrielstech.androidtodo
 
 import org.junit.Test
 

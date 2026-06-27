@@ -1,4 +1,4 @@
-package com.azrielstech.androidcalc
+package com.azrielstech.androidtodo
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -10,7 +10,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.azrielstech.androidcalc.ui.theme.AndroidCalcTheme
+import com.azrielstech.androidtodo.ui.theme.AndroidToDoTheme
 import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.TextField
@@ -37,7 +37,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            AndroidCalcTheme {
+            AndroidToDoTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
                         modifier = Modifier.padding(innerPadding)

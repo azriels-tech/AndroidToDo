@@ -1,4 +1,4 @@
-package com.azrielstech.androidcalc.ui.theme
+package com.azrielstech.androidtodo.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

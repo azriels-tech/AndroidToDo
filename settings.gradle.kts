@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AndroidCalc"
+rootProject.name = "AndroidToDo"
 include(":app")

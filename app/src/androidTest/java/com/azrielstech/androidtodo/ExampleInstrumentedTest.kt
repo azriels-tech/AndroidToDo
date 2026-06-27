@@ -1,4 +1,4 @@
-package com.azrielstech.androidcalc
+package com.azrielstech.androidtodo
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
