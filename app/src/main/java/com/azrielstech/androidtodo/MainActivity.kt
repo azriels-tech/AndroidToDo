@@ -31,6 +31,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,10 +53,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting( modifier: Modifier = Modifier) {
-    var angka1 by remember { mutableStateOf("")}
-    var angka2 by remember { mutableStateOf("")}
-
-    var hasil by remember { mutableStateOf(0f)}
+    var userInput by remember { mutableStateOf("")}
+    val tasklist = remember { mutableStateListOf("testing", "s")}
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -62,7 +63,7 @@ fun Greeting( modifier: Modifier = Modifier) {
     ) {
 
         Text(
-            text = "Android Calculator",
+            text = "To-Do List",
             style = TextStyle(
                 color = Color.Red,
                 fontSize = 22.sp,
@@ -72,74 +73,24 @@ fun Greeting( modifier: Modifier = Modifier) {
             )
         )
 
-        TextField(
-            value = angka1,
-            onValueChange = { angka1 = it },
-            label = { Text("Masukkan Angka Pertama") }
-        )
-        TextField(
-            value = angka2,
-            onValueChange = { angka2 = it },
-            label = { Text("Masukkan Angka Kedua") }
-        )
-
         Row(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            TextField(
+                value = userInput,
+                onValueChange = { userInput = it },
+                label = { Text("Masukkan To-Do!") }
+            )
             Button(
                 onClick = {
-                    val intangka1 = angka1.toFloat()
-                    val intangka2 = angka2.toFloat()
-
-                    hasil = intangka1 + intangka2
+                    if (userInput.isNotBlank()){
+                        tasklist.add(userInput)
+                        userInput = ""
+                    }
                 },
                 modifier = Modifier.width(80.dp)
             ) {
-                Text("+")
-            }
-
-            Button(
-                onClick = {
-                    val intangka1 = angka1.toFloat()
-                    val intangka2 = angka2.toFloat()
-
-                    hasil = intangka1 - intangka2
-                },
-                modifier = Modifier.width(80.dp)
-            ) {
-                Text("-")
-            }
-        }
-
-        Spacer(
-            modifier = Modifier.height(12.dp)
-        )
-
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Button(
-                onClick = {
-                    val intangka1 = angka1.toFloat()
-                    val intangka2 = angka2.toFloat()
-
-                    hasil = intangka1 * intangka2
-                },
-                modifier = Modifier.width(80.dp)
-            ) {
-                Text("*")
-            }
-
-            Button(
-                onClick = {
-                    val intangka1 = angka1.toFloat()
-                    val intangka2 = angka2.toFloat()
-
-                    hasil = intangka1 / intangka2
-                },
-                modifier = Modifier.width(80.dp)
-            ) {
-                Text("/")
+                Text("")
             }
         }
 
@@ -149,18 +100,26 @@ fun Greeting( modifier: Modifier = Modifier) {
 
         Button(
             onClick = {
-                angka1 = ""
-                angka2 = ""
-                hasil = 0f
             },
             modifier = Modifier.width(180.dp)
         ) {
-            Text("RESET")
+            Text("Submit!")
         }
-        if (hasil != 0f){
-            Text(
-                text = "Hasilnya $hasil"
-            )
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(tasklist) { task ->
+                Text(
+                    text = "- $task",
+                    fontSize = 16.sp,
+                    modifier = Modifier.padding(horizontal = 8.dp)
+                )
+            }
         }
+        //if (task_list == ""){
+        //    Text(
+        //        text = "Hasilnya $task_list"
+        //    )
+        //}
     }
 }
